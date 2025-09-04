@@ -1,0 +1,12 @@
+package com.example.carins;
+import org.springframework.scheduling.annotation.EnableScheduling;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+@EnableScheduling
+public class CarInsuranceApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(CarInsuranceApplication.class, args);
+    }
+}

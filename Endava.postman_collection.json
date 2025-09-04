@@ -1,0 +1,198 @@
+{
+	"info": {
+		"_postman_id": "58075e97-1bb3-4570-ac36-9e921e82308c",
+		"name": "Endava",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "44330114",
+		"_collection_link": "https://neculavalentin.postman.co/workspace/Necula-Valentin's-Workspace~a8c75909-3870-4509-83fc-4608931c55b2/collection/44330114-58075e97-1bb3-4570-ac36-9e921e82308c?action=share&source=collection_link&creator=44330114"
+	},
+	"item": [
+		{
+			"name": "Testare enddate cu NULL + adaugare polita",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"carId\": 1,\r\n  \"provider\": \"Allianz\",\r\n  \"startDate\": \"2025-09-01\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:18080/api/insurancepolicies",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "18080",
+					"path": [
+						"api",
+						"insurancepolicies"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "modificare polita",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"carId\": 1,\r\n  \"provider\": \"Allianz\",\r\n  \"startDate\": \"2025-09-01\",\r\n  \"endDate\": \"2026-08-31\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:18080/api/insurancepolicies/2",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "18080",
+					"path": [
+						"api",
+						"insurancepolicies",
+						"2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Istoric Masina",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"claimDate\": \"2025-09-02\",\r\n  \"description\": \"Broken windshield\",\r\n  \"amount\": 500.0\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:18080/api/cars/1/history",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "18080",
+					"path": [
+						"api",
+						"cars",
+						"1",
+						"history"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Adaugare dauna masina",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"claimDate\": \"2025-09-02\",\r\n  \"description\": \"Accident minor la parcare\",\r\n  \"amount\": 500.0\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:18080/api/cars/1/claims",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "18080",
+					"path": [
+						"api",
+						"cars",
+						"1",
+						"claims"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Verificare CarID _ data",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:18080/api/cars/1/insurance-valid?date=2025-01-01",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "18080",
+					"path": [
+						"api",
+						"cars",
+						"1",
+						"insurance-valid"
+					],
+					"query": [
+						{
+							"key": "date",
+							"value": "2025-01-01"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtinere polita dupa id",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "masini inregistrare",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		}
+	]
+}
